@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hobby Bingo For Lavinia</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #ffe6f0;
+        text-align: center;
+        padding: 10px;
+        margin: 0;
+      }
+
+      h1 {
+        color: #ff6699;
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+
+      p {
+        margin-bottom: 20px;
+        color: #cc3366;
+      }
+
+      .bingo {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+        max-width: 500px;
+        margin: 0 auto;
+      }
+
+      .cell {
+        background-color: #fff0f5;
+        border: 2px solid #ff99cc;
+        border-radius: 10px;
+        padding: 10px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        word-wrap: break-word;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .cell:hover {
+        background-color: #ffd6e8;
+      }
+
+      .marked {
+        background-color: #ff99cc;
+        color: white;
+        text-decoration: line-through;
+      }
+
+      @media (max-width: 600px) {
+        .bingo {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .cell {
+          font-size: 13px;
+          min-height: 55px;
+          padding: 8px;
+        }
+
+        h1 {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>💖 Lavinia's New Hobby Bingo 💖</h1>
+    <p>Tap a box when u finish the hobby!</p>
+    <div class="bingo" id="bingoBoard">
+      <!-- bingo cells here -->
+    </div>
+
+    <script>
+      const hobbies = [
+        "go for walk",
+        "draw or paint",
+        "bake cookie",
+        "build lego",
+        "try yoga",
+        "watch movie",
+        "plant flower",
+        "write poem",
+        "take photo",
+        "do puzzle",
+        "ride bicycle",
+        "listen music",
+        "FREE",
+        "play card game",
+        "dance alone",
+        "read book",
+        "feed birds",
+        "color something",
+        "cloud watch",
+        "light jog",
+        "sit in sun",
+        "write story",
+        "movie again",
+        "try cooking",
+        "craft stuff",
+      ];
+
+      const board = document.getElementById("bingoBoard");
+
+      hobbies.forEach((hobby) => {
+        const cell = document.createElement("div");
+        cell.classList.add("cell");
+        cell.textContent = hobby;
+        cell.onclick = () => {
+          cell.classList.toggle("marked");
+        };
+        board.appendChild(cell);
+      });
+    </script>
+  </body>
+</html>
